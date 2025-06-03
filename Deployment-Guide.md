@@ -20,6 +20,11 @@ docker run -d \
   --restart unless-stopped \
   ghcr.io/slackworker/chain-subconverter:latest
 ```
+* **重要提示**：某些终端可能不支持使用 `\` (反斜杠) 作为多行命令的连接符！如果遇到问题，请将命令中的 `\` 删除，并将所有内容合并为一行再执行：
+
+```bash
+docker run -d --name chain-subconverter -p 11200:11200 --restart unless-stopped ghcr.io/slackworker/chain-subconverter:latest
+```
 
 ### 命令参数详解
 
@@ -31,7 +36,7 @@ docker run -d \
     * 此参数用于进行端口映射，格式为 `-p <宿主机端口>:<容器端口>`。
     * `chain-subconverter` 服务在容器内部默认监听 `11200` 端口。
     * 上述示例将宿主机的 `11200` 端口映射到容器的 `11200` 端口。
-    * **自定义端口**：如果您希望通过宿主机的其他端口（例如 `8080`）访问服务，可以将此部分修改为 `-p 8080:11200`。请确保您选择的宿主机端口未被其他应用程序占用。
+    * 自定义端口：如果您希望通过宿主机的其他端口（例如 `8080`）访问服务，可以将此部分修改为 `-p 8080:11200`。请确保您选择的宿主机端口未被其他应用程序占用。
 * `--restart unless-stopped`:
     * 设置容器的重启策略。`unless-stopped` 表示除非容器被用户明确停止，否则在 Docker 服务启动时或容器因故障退出时，Docker 会自动尝试重新启动该容器。这有助于保证服务的持续可用性。
 * `ghcr.io/slackworker/chain-subconverter:latest`:
@@ -92,7 +97,7 @@ docker run -d \
 1.  **复制并执行命令**：
     * 将配置好的 `docker run` 命令完整复制到您的设备终端或 SSH 控制台中。
     * 按下回车键执行。Docker 将开始从 `ghcr.io` 拉取镜像（如果本地尚无该镜像或该版本），然后创建并启动容器。
-    * *提示*：某些终端可能不支持使用 `\` (反斜杠) 作为多行命令的连接符。如果遇到问题，请将命令中的 `\` 删除，并将所有内容合并为一行再执行。
+    
 2.  **检查容器状态**：
     * 执行以下命令查看正在运行的容器：
         ```bash
