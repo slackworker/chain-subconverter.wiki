@@ -6,8 +6,8 @@
 
 在开始之前，请确保您满足以下条件：
 
-* **已安装 Docker 的设备**：您需要在您的服务器、NAS、路由器（如 OpenWrt）或任何可以运行 Docker 的设备上安装 Docker。
-* **网络可访问性**：运行 Docker 的设备需要能够被您的客户端（例如运行 OpenClash/Mihomo 的设备）通过网络访问。同时，该设备也需要能够访问您计划使用的原始订阅链接。
+* **已安装 Docker 的设备**：您需要在您的 amd64 / arm64 服务器、NAS、软路由（如 OpenWrt）或任何可以运行 Docker 的设备上安装 Docker。
+* **网络可访问性**：运行 Docker 的设备需要能够被您使用订阅链接的Mihomo内核客户端（例如 OpenClash/Mihomo-Party/Clash-Verge）通过网络访问。同时，Docker设备也需要能够访问您计划使用的原始订阅链接。
 
 ## 🐳 Docker 部署命令
 
@@ -38,6 +38,54 @@ docker run -d \
     * 这是要运行的 Docker 镜像的完整名称。
     * `ghcr.io/slackworker/chain-subconverter` 指向 GitHub Container Registry 上的官方镜像仓库。
     * `:latest` 表示拉取最新发布的稳定版本镜像。您也可以将其替换为特定的版本号，例如 `:v2.3.0`，以部署特定版本的服务。
+
+### (可选) 环境变量配置
+
+您可以通过在 `docker run` 命令中使用 `-e` 或 `--env` 参数来传递环境变量，以自定义服务行为。
+
+* **`PORT`**:
+    * **作用**: 指定服务在容器内部监听的端口。
+    * **默认值**: `11200`
+    * **示例**: 如果您想让容器内服务监听端口 `8080` (同时需要修改 `-p` 参数，例如 `-p <宿主机任意端口>:8080`)，可以添加 `-e PORT=8080`。
+
+* **`LOG_LEVEL`**:
+    * **作用**: 设置应用程序的日志记录级别。
+    * **默认值**: `INFO`
+    * **可选值**: `DEBUG`, `INFO`, `WARNING`, `ERROR`, `CRITICAL` (不区分大小写)
+    * **示例**: 要启用更详细的调试日志，可以添加 `-e LOG_LEVEL=DEBUG`。
+
+* **`REQUESTS_SSL_VERIFY`**:
+    * **作用**: 配置服务在请求外部订阅链接 (即您在前端输入的“原始订阅链接”) 时如何验证 SSL 证书。
+    * **默认值**: `true` (启用 SSL 验证)
+    * **可选值**:
+        * `true`: 启用标准的 SSL 证书验证。
+        * `false`: 完全禁用 SSL 证书验证。 **警告：这可能存在安全风险，仅在您完全了解后果并信任目标源时使用。**
+        * `<path_to_ca_bundle_file>`: 指定一个容器内 CA 证书包文件的路径，用于自定义证书验证。
+    * **示例**:
+        * 禁用 SSL 验证: `-e REQUESTS_SSL_VERIFY=false`
+        * 使用自定义 CA 包 (假设您已通过卷挂载等方式将 `myca.pem` 放入容器的 `/certs/` 目录): `-e REQUESTS_SSL_VERIFY=/certs/myca.pem`
+
+* **`SHOW_SERVICE_ADDRESS_CONFIG`**:
+    * **作用**: 控制是否在前端界面显示“服务根地址”配置区块。
+    * **默认值**: `false` (不显示该区块，服务根地址将基于当前访问的 origin 或回退到 `http://localhost:11200` 自动填充)
+    * **可选值**:
+        * `true` 或 `1`: 在前端显示“服务根地址”配置区块，允许用户手动修改。
+        * `false` (或其他任何非 `true`/`1` 的值): 隐藏该区块。
+    * **示例**: 如果您需要在复杂反向代理环境下，让用户能够手动指定后端服务的实际访问地址，可以添加 `-e SHOW_SERVICE_ADDRESS_CONFIG=true`。
+
+**包含所有可选环境变量的 `docker run` 命令示例：**
+
+```bash
+docker run -d \
+  --name chain-subconverter \
+  -p 11200:8080 \
+  -e PORT=8080 \
+  -e LOG_LEVEL=DEBUG \
+  -e REQUESTS_SSL_VERIFY=false \
+  -e SHOW_SERVICE_ADDRESS_CONFIG=true \
+  --restart unless-stopped \
+  ghcr.io/slackworker/chain-subconverter:latest
+```
 
 ## 🚀 部署步骤与验证
 
@@ -99,4 +147,4 @@ docker run -d \
 * **身份验证**：在反向代理层面添加基础身份验证 (Basic Auth) 或其他更强的认证机制，限制未授权访问。
 * **防火墙规则**：仅开放必要的端口。
 
-本项目当前设计主要面向本地或受信任网络环境部署。 公网部署时请务必自行评估并加强安全防护。
+本项目当前设计主要面向本地或受信任网络环境部署。 公网部署时请务必自行加强安全防护。

@@ -52,10 +52,10 @@
 
 **Q5: `chain-subconverter` 支持哪些类型的节点作为前置代理？**
 
-* **A5:** `chain-subconverter` 本身不限制前置代理的类型。它依赖于 Mihomo 内核对 `dialer-proxy` 字段的支持。通常，`dialer-proxy` 可以是：
-    * 单个代理节点（例如 SS, SSR, Vmess, Trojan 等 Mihomo 支持的任何出站协议节点）。
-    * 一个包含有效出站代理节点的代理组 (Proxy Group)。
-    * 不支持将策略组（如 `select`, `url-test`, `fallback`, `load-balance`）直接作为 `dialer-proxy` 的目标，除非该策略组的当前选择结果是一个有效的单点出口或另一个可作为 `dialer-proxy` 的代理组。最佳实践是直接指定一个出口节点或一个仅包含出口节点的简单 `select` 或 `relay` 类型的组。
+* **A5:** `chain-subconverter` 本身不限制前置代理的类型。它依赖于 Mihomo 内核对 `dialer-proxy` 字段的支持。`dialer-proxy` 可以是：
+    * 单个代理节点（通常推荐SS协议节点，但也要留意前级subconverter对新Shadowsocks-2022协议的支持情况）。
+    * 一个包含有效出站代理节点的代理组/策略组 (`proxy-groups`)。
+
 
 ---
 

@@ -22,7 +22,7 @@
 
 * **[部署指南 (Deployment-Guide)](Deployment-Guide)**：了解如何在您的设备上通过 Docker 部署 `chain-subconverter` 服务。
 * **[快速上手与使用教程 (Usage-Guide)](Usage-Guide)**：学习如何使用前端界面配置您的链式代理订阅。
-* **[节点命名规范 (自动识别) (Node-Naming-Convention)](Node-Naming-Convention)**：为了最大化自动识别功能的效率，请参考此处的节点命名建议。
+* **[节点命名规范 (自动识别) (Node-Naming-Convention)](Node-Naming-Convention)**：为了提高配置效率，请参考此处的节点命名建议。
 * **[常见问题 (FAQ)](FAQ)**：查找常见问题的解答。
 
 ---
