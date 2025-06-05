@@ -6,7 +6,7 @@
 
 在开始之前，请确保您满足以下条件：
 
-* **已安装 Docker 的设备**：您需要在您的 amd64 / arm64 服务器、NAS、软路由（如 OpenWrt）或任何可以运行 Docker 的设备上安装 Docker。
+* **已安装 Docker 的设备**：您需要在您的 amd64/arm64架构 服务器、NAS、软路由（如 OpenWrt）或任何可以运行 Docker 的设备上安装 Docker。
 * **网络可访问性**：运行 Docker 的设备需要能够被您使用订阅链接的Mihomo内核客户端（例如 OpenClash/Mihomo-Party/Clash-Verge）通过网络访问。同时，Docker设备也需要能够访问您计划使用的原始订阅链接。
 
 ## 🐳 Docker 部署命令
@@ -60,7 +60,7 @@ docker run -d --name chain-subconverter -p 11200:11200 --restart unless-stopped 
     * **示例**: 要启用更详细的调试日志，可以添加 `-e LOG_LEVEL=DEBUG`。
 
 * **`REQUESTS_SSL_VERIFY`**:
-    * **作用**: 配置服务在请求外部订阅链接 (即您在前端输入的“原始订阅链接”) 时如何验证 SSL 证书。
+    * **作用**: 配置服务在请求外部订阅链接 (即您在前端输入的“原始订阅链接”) 时如何验证 SSL 证书。仅当请求外部链接因SSL原因失败时考虑配置。
     * **默认值**: `true` (启用 SSL 验证)
     * **可选值**:
         * `true`: 启用标准的 SSL 证书验证。
@@ -134,7 +134,7 @@ docker run -d \
     ```
     (请使用您实际的容器名称)
 3.  **使用新的镜像重新部署**：
-    * 使用与初次部署时**相同参数**（特别是端口映射 `-p` 和任何您自定义的环境变量）的 `docker run` 命令来启动新版本的容器。例如：
+    * 同Docker 部署命令章节：
         ```bash
         docker run -d \
           --name chain-subconverter \
