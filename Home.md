@@ -30,7 +30,7 @@
 
 * **[部署指南 (Deployment-Guide)](Deployment-Guide)**
 * **[快速上手与使用教程 (Usage-Guide)](Usage-Guide)**
-* **[节点命名规范 (自动识别) (Node-Naming-Convention)](Node-Naming-Convention)**议。
+* **[节点命名规范 (自动识别) (Node-Naming-Convention)](Node-Naming-Convention)**。
 * **[常见问题 (FAQ)](FAQ)**
 
 ---
