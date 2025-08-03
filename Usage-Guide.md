@@ -3,7 +3,7 @@
 本教程将指导您如何使用 `chain-subconverter` 的前端界面来配置和生成链式代理订阅。
 
 您可以通过以下链接在线预览和体验本项目：
-[➡️ 点击这里进行在线预览](https://chain-subconverter-latest.onrender.com/)
+[➡️ 点击这里进行在线预览](https://fantastic-loise-slackers-134ea8cc.koyeb.app/)
 
 **⚠️ 重要提醒：**
 * 以上仅供项目预览 / 调试，服务器具有超时休眠➡冷启动机制，无法用于生产环境。
